@@ -1,0 +1,42 @@
+﻿<Window x:Class="WpfApp3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🔧 Собери сам ПК" Height="768" Width="1280"
+        WindowState="Maximized"
+        MinHeight="600" MinWidth="900">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#1976D2" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🔧 ПК Конфигуратор" 
+                           Foreground="White" 
+                           FontSize="18" 
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="0,0,20,0"/>
+
+                <Button Content="🛠️ Выбрать компоненты" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnSelectComponents_Click"/>
+                <Button Content="📁 Мои сборки" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnSavedAssemblies_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Frame x:Name="MainFrame" 
+               Grid.Row="1" 
+               NavigationUIVisibility="Hidden"
+               Background="#FAFAFA"/>
+
+        <StatusBar Grid.Row="2" Background="#EEEEEE">
+            <TextBlock x:Name="StatusText" Text="Готов к работе" Margin="5"/>
+        </StatusBar>
+    </Grid>
+</Window>
